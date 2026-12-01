@@ -39,7 +39,7 @@ Text, number, switch, summary, image, file, selectable, color picker, linkage, p
 
 The width of the cards, the number of cards per line and the proportions of the image are set in the configuration file.
 
-## Built for October CMS 4
+## Built for October CMS 5
 
 - light and dark modes, using the colors of the backend theme
 - responsive grid, from one card per line on mobile

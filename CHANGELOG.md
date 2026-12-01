@@ -1,6 +1,14 @@
 # Changelog
 
-Grid Cards supports October CMS 4.4 and later.
+Grid Cards 2.x supports October CMS 5. Grid Cards 1.x supports October CMS 4.4 and later.
+
+## 2.0.0
+
+### Changed
+
+- Requires October CMS 5. Sites on October CMS 4.4 stay on Grid Cards 1.x.
+- The cards follow the October CMS 5 list widgets: list scripts, structure lists and the size of the media images.
+- On a list with filters, the head row of the cards (select all, sort) sits on the right end of the filter bar.
 
 ## 1.0.1
 

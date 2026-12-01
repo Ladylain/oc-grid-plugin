@@ -2,13 +2,13 @@
 
 ![Grid Cards](docs/marketplace/banner.png)
 
-Display the backend lists of October CMS 4 as a grid of cards instead of a table.
+Display the backend lists of October CMS 5 as a grid of cards instead of a table.
 
 `GridController` is a drop-in replacement for the `ListController`: the configuration file, toolbar, search, filters, sorting, pagination, bulk actions, list setup, controller overrides (`listExtendQuery`, `listInjectRowClass`, …) and reordering keep working.
 
 ## Requirements
 
-- October CMS 4.4 or later
+- October CMS 5 (October CMS 4.4: Grid Cards 1.x)
 - PHP 8.2 or later
 
 ## Installation

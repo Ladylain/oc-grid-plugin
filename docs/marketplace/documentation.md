@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- October CMS 4.4 or later
+- October CMS 5 (October CMS 4.4: Grid Cards 1.x)
 - PHP 8.2 or later
 
 ## Installation

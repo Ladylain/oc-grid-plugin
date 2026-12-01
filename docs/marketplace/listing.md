@@ -9,7 +9,7 @@ Fields to fill in the plugin form of the October CMS Marketplace.
 | Composer package | lucaspalomba/grid-plugin |
 | Repository | https://github.com/Ladylain/oc-grid-plugin |
 | License | MIT (free) |
-| Requires | October CMS 4.4 or later, PHP 8.2 or later |
+| Requires | October CMS 5 (4.4 with Grid Cards 1.x), PHP 8.2 or later |
 | Category | Developer tools |
 | Icon | `logo.png` (512 × 512) |
 | Banner | `banner.png` (837 × 348), `banner@2x.png` (1674 × 696) |
