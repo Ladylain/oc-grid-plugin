@@ -10,7 +10,7 @@
 ?>
 <div
     class="control-list control-grid <?= implode(' ', $classes) ?>"
-    data-control="liststructurewidget"
+    data-control="<?= class_exists(\Larajax\Ui\Widgets\ListStructure::class) ? 'listwidget liststructurewidget' : 'liststructurewidget' ?>"
     data-reorder-handler="<?= $this->getEventHandler('onReorder') ?>"
     data-toggle-handler="<?= $this->getEventHandler('onToggleTreeNode') ?>"
     data-use-reorder="<?= $showReorder ?>"

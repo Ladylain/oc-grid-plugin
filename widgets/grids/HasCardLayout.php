@@ -168,26 +168,29 @@ trait HasCardLayout
     }
 
     /**
-     * evalImageTypeValue resizes the media images to the size of the card, the list
-     * widget resizes them to 68 x 68 pixels by default.
+     * makeListColumn resizes the media images to the size of the card, the list
+     * resizes them to 68 x 68 pixels by default. The size is set on the column
+     * definition, read by evalImageTypeValue (October 4) and by the image list
+     * widget (October 5).
      */
-    protected function evalImageTypeValue($record, $column, $value)
+    protected function makeListColumn($name, $config)
     {
-        $config = $column->config;
-        $isMedia = ($column->cardSection ?: 'body') === 'media';
-
-        if ($isMedia && !isset($config['width']) && !isset($config['height'])) {
+        if (
+            is_array($config) &&
+            ($config['type'] ?? null) === 'image' &&
+            ($config['cardSection'] ?? 'body') === 'media' &&
+            !isset($config['width']) &&
+            !isset($config['height'])
+        ) {
             [$ratioWidth, $ratioHeight] = $this->getCardMediaRatio();
             $width = 960;
 
-            $column->config = array_merge($config, [
-                'width' => $width,
-                'height' => (int) round($width * $ratioHeight / $ratioWidth),
-                'options' => ($config['options'] ?? []) + ['mode' => 'crop'],
-            ]);
+            $config['width'] = $width;
+            $config['height'] = (int) round($width * $ratioHeight / $ratioWidth);
+            $config['options'] = ($config['options'] ?? []) + ['mode' => 'crop'];
         }
 
-        return parent::evalImageTypeValue($record, $column, $value);
+        return parent::makeListColumn($name, $config);
     }
 
     /**
@@ -270,17 +273,34 @@ trait HasCardLayout
     }
 
     /**
+     * addCardListScript adds a script of the October 4 list widgets, October 5
+     * loads the list controls with the backend scripts.
+     */
+    protected function addCardListScript(string $path)
+    {
+        if (is_file(base_path(ltrim($path, '/')))) {
+            $this->addJs($path);
+        }
+    }
+
+    /**
      * addCardViewPaths makes the grid partials override the list partials.
      * @param array $classes List widget classes to fall back on, most specific first.
      */
     protected function addCardViewPaths(array $classes)
     {
-        $paths = [$this->guessViewPathFrom(\LucasPalomba\Grid\Widgets\Grids::class, '/partials')];
+        // The grid partials come right after the widget partials, before the list
+        // partials added by the parent widgets (October 5 adds them in init)
+        $gridPaths = [
+            $this->guessViewPath('/partials'),
+            $this->guessViewPathFrom(\LucasPalomba\Grid\Widgets\Grids::class, '/partials'),
+        ];
 
+        $fallbackPaths = [];
         foreach ($classes as $class) {
-            $paths[] = $this->guessViewPathFrom($class, '/partials');
+            $fallbackPaths[] = $this->guessViewPathFrom($class, '/partials');
         }
 
-        $this->viewPath = array_values(array_unique(array_merge((array) $this->viewPath, $paths)));
+        $this->viewPath = array_values(array_unique(array_merge($gridPaths, (array) $this->viewPath, $fallbackPaths)));
     }
 }

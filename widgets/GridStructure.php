@@ -42,8 +42,8 @@ class GridStructure extends ListStructure
      */
     protected function loadAssets()
     {
-        $this->addJs('/modules/backend/widgets/liststructure/assets/js/october.liststructure.js');
-        $this->addJs('/modules/backend/widgets/lists/assets/js/october.list.js');
+        $this->addCardListScript('/modules/backend/widgets/liststructure/assets/js/october.liststructure.js');
+        $this->addCardListScript('/modules/backend/widgets/lists/assets/js/october.list.js');
         $this->addCss($this->getCardStylesheetUrl());
     }
 

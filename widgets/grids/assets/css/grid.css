@@ -517,3 +517,26 @@
 .control-grid > .list-footer {
     border-top: 1px solid var(--bs-border-color);
 }
+
+/*
+ * [audit v5] Under October's filter bar, the head row (select all, sort) moves up onto the bar's empty right end.
+ * It stays in the list's thead, where October looks for the select-all box (list.js): the row only leaves the
+ * flow, placed from .control-list (the nearest positioned box; .list-content is static, so it does not clip it)
+ * just above the list, that is on the filter bar. Narrow screens keep it on its own line.
+ */
+@media (min-width: 768px) {
+    .list-widget-container:has(> .control-filter) > .grid-widget table.table.data.grid-cards thead tr.grid-head {
+        position: absolute;
+        right: 0;
+        bottom: 100%;
+        z-index: 2;
+        height: var(--grid-filter-height, 40px);
+        padding-block: 0;
+        border-bottom: 0;
+    }
+
+    /* Filters that wrap stop short of it */
+    .list-widget-container:has(> .grid-widget tr.grid-head) > .control-filter > .filter-row {
+        padding-right: var(--grid-head-width, 360px);
+    }
+}
